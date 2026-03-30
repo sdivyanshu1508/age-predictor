@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Age Predictor</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background: #f2f2f2;
+    }
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Age Predictor (as on 31 March 2026)</h2>
+
+  <!-- Day Dropdown -->
+  <select id="day"></select>
+
+  <!-- Month Dropdown -->
+  <select id="month"></select>
+
+  <!-- Year Dropdown -->
+  <select id="year"></select>
+
+  <br>
+
+  <button onclick="calculateAge()">Calculate Age</button>
+
+  <div id="result"></div>
+
+  <script>
+    // Populate Day (1–31)
+    for (let i = 1; i <= 31; i++) {
+      document.getElementById("day").innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // Populate Month (1–12)
+    for (let i = 1; i <= 12; i++) {
+      document.getElementById("month").innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // Populate Year (2000–2026)
+    for (let i = 2000; i <= 2026; i++) {
+      document.getElementById("year").innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    function calculateAge() {
+      let d = parseInt(document.getElementById("day").value);
+      let m = parseInt(document.getElementById("month").value);
+      let y = parseInt(document.getElementById("year").value);
+
+      let birthDate = new Date(y, m - 1, d);
+      let targetDate = new Date(2026, 2, 31); // 31 March 2026
+
+      if (birthDate > targetDate) {
+        document.getElementById("result").innerText = "Invalid Date!";
+        return;
+      }
+
+      let years = targetDate.getFullYear() - birthDate.getFullYear();
+      let months = targetDate.getMonth() - birthDate.getMonth();
+      let days = targetDate.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        let prevMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      document.getElementById("result").innerText =
+        `Age: ${years} Years, ${months} Months, ${days} Days`;
+    }
+  </script>
+
+</body>
+</html>
